@@ -16,7 +16,7 @@ This page appears (if Rosetta 2 installation is enabled in the app configuration
 <img src="https://github.com/IBM/mac-ibm-enrollment-helper/blob/main/Images/Home/page-2.1.png">
 
 ### Connection to JPS to download the profile
-A simple webview that redirect the user to the JSP instance to login and start the enrollment. The donwload of the profile from Jamf Pro is automatically detected and handled in background.
+A simple webview that redirects the user to the JPS instance to login and start the enrollment. The download of the profile from Jamf Pro is automatically detected and handled in background.
 
 <img src="https://github.com/IBM/mac-ibm-enrollment-helper/blob/main/Images/Home/page-3.png">
 
