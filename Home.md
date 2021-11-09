@@ -1,16 +1,16 @@
 **Mac@IBM Enrollment Helper** is a native macOS application that assists with the **Jamf Pro OTA enrollment experience**.
-It provides an UI that will follow and guide the user through the OTA device enrollment in Jamf Pro.
+It provides a UI that will follow and guide the user through authenticating, downloading, and installing the enrollment profile.
 
 The app consists in a simple paged UI with 5 elements/pages:
 
 ### Welcome
 A classic welcome page. Show the company name and a logo/image.
-NB: in case the "app version check" is enabled it is done on this page.
+If the the "app version check" is enabled it will be performed on this page.
 
 <img src="https://github.com/IBM/mac-ibm-enrollment-helper/blob/main/Images/Home/page-1.png">
 
 ### Rosetta 2 Installation for Apple Silicon devices
-This page appears (if Rosetta 2 installation is enabled in the app configuration) only on Apple Silicon devices and of course only if Rosetta 2 isn't installed yet.
+This page appears only on Apple Silicon devices and if Rosetta 2 isn't installed ye and the Rosetta 2 installation check enabled in the app configuration. 
 
 <img src="https://github.com/IBM/mac-ibm-enrollment-helper/blob/main/Images/Home/page-2.png">
 <img src="https://github.com/IBM/mac-ibm-enrollment-helper/blob/main/Images/Home/page-2.1.png">
@@ -22,18 +22,17 @@ A simple webview that redirects the user to the JPS instance to login and start 
 
 ### Profile installation helper
 Once the profile has been downloaded the app triggers the installation and helps the user to reach the correct page on System Preferences to complete the installation.
-In background the app start checking the computer invitation status with the Jamf Pro API in order to detect when the user successfully installed the profile.
+In the background the app will check the computer invitation status with the Jamf Pro API in order to detect when the user has successfully installed the profile.
 
 <img src="https://github.com/IBM/mac-ibm-enrollment-helper/blob/main/Images/Home/page-4.png">
 
 ### Waiting for Jamf binary 
-The app detected the profile installation and now presents a waiting page to let the user understand that a process is ongoing in background. When the Jamf binary is ready, before to trigger any prompt to the user, it should first kill the enrollment helper process.
-In background the app has anyway a 20 min (customisable in the configuration) timer at the end of which if it found the Jamf binary on the user device the app will start the selfservice and close itself.
+The app has detected the profile installation and now presents a waiting page to let the user know that the background process is ongoing. The application will be closed when the Jamf binary is available before it starts to run any enrollment policies. The app also includes a 20 minute (customizable in the configuration) timer that will launch Self Service and close the enrollment helper app if the Jamf binary is present.
 
 <img src="https://github.com/IBM/mac-ibm-enrollment-helper/blob/main/Images/Home/page-5.png">
 
 
-## Where to start?
+## Sounds great! Where do I start?
 To learn how to configure these UIs you need to complete some steps:
 1. Set the correct values in the code. Follow the instructions on the [Configuration](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Configuration) wiki page.
 2. Understand how to handle secrets and how to configure it on the device that will build the app. Follow the instructions on the [Handle secrets](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Handle-secrets) wiki page.
