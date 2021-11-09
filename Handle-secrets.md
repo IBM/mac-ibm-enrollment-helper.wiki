@@ -1,4 +1,4 @@
-Since this app leverages the **Jamf Pro API**, it needs credentials to authenticate the API calls.
+Since this app leverages the **Jamf Pro API**, it needs credentials to authenticate the API calls ([How to setup API Credentials on JPS](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Setup-API-credentials)).
 
 ### How do we hide secrets?
 

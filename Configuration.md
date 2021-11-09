@@ -58,7 +58,7 @@ static let prodVersionCheckFailedRedirectURLString: String = "https://url.where.
 
 **Jamf configuration for profile download and installation check**
 
-The Jamf Pro Server base urls
+The Jamf Pro Server base URLs
 ```
 static let testEnvURLString: String = "https://jss.url"
 static let qaEnvURLString: String = "https://jss.url"
@@ -76,7 +76,7 @@ static let testAppStorePath: String = "/Applications/Some App Store.app"
 static let qaAppStorePath: String = "/Applications/Some App Store.app"
 static let prodAppStorePath: String = "/Applications/Some App Store.app"
 ```
-Selfservice app standard url scheme (constant by default, no really need to configure this item)
+Self Service app standard url scheme (constant by default, no really need to configure this item)
 ```
 static let testAppStoreURL: String = "jamfselfservice://"
 static let qaAppStoreURL: String = "jamfselfservice://"
