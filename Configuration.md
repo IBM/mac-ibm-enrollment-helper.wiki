@@ -76,7 +76,7 @@ static let testAppStorePath: String = "/Applications/Some App Store.app"
 static let qaAppStorePath: String = "/Applications/Some App Store.app"
 static let prodAppStorePath: String = "/Applications/Some App Store.app"
 ```
-Self Service app standard url scheme (constant by default, no really need to configure this item)
+Self Service app standard URL scheme (constant by default, no really need to configure this item)
 ```
 static let testAppStoreURL: String = "jamfselfservice://"
 static let qaAppStoreURL: String = "jamfselfservice://"
