@@ -1,4 +1,4 @@
-Since this app leverages the **Jamf Pro API**, it needs credentials to authenticate the API calls ([How to setup API Credentials on JPS](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Setup-API-credentials)).
+Since this app leverages the **Jamf Classic API**, it needs credentials to authenticate the API calls.
 
 ### How do we hide secrets?
 
@@ -11,13 +11,30 @@ As you can see from the `Secrets.swift.gyb` file located in the `Mac@IBM Enrollm
 Secrets are pulled from the environment, encoded by a **Python** function and stored in a build time generated file `Secrets.swift` as `[UInt8]` array literals together with the equivalent Swift function to decode it at runtime. 
 The `Secrets.swift` file will not be committed to the git as it has been added to the `.gitignore`.
 
-### Where does Xcode pulls these secrets from?
+### Create the API account in Jamf Pro
+In order to monitor the enrollment status an account in Jamf Pro with API access will need to be created. The steps below will outline how to make that account and then add that information into the defined secrets section.
+
+* Log in to the JPS console with an account that has admin privileges. Navigate to **Settings** > **System Settings** > **Jamf Pro User Accounts and Groups**.
+* Click on `New` and choose `Create Standard Account`.
+* Fill in the account name and password information (other fields can be filled in as desired) then select the `Priviledges` tab.
+* Select `Jamf Pro Server Objects` and assign the `Read` priviledge to `Computer Enrollment Invitations`.
+* Save the created account.
+
+After creating the account, you must then create a base64 encoded string that contains the account name and password separated by a colon. There are multiple ways to do this but in the example below we will simply echo a string in Terminal and pipe the output to the base64 binary:
+
+`echo "MY_JPS_ACCOUNT:MY_PASSWORD" | base64`
+
+Once you have entered this command the resultant base64 encoded string will form the application password or environment variable that is fed into the secrets workflow.
+
+### Where does Xcode pull these secrets from?
 
 The `Secrets.swift.gyb` template automatically pulls from the environment:
-* TEST_JSS_AUTH
-* QA_JSS_AUTH
-* PROD_JSS_AUTH
-* ARTIFACTORY_API_KEY
+* JPS credentials. This is the base64 encoded string created previously
+  * TEST_JSS_AUTH 
+  * QA_JSS_AUTH
+  * PROD_JSS_AUTH
+* Articactory credentials. This is a [Jfrog access token](https://www.jfrog.com/confluence/display/JFROG/Access+Tokens).
+  * ARTIFACTORY_API_KEY
 
 Then encodes the values into the `Secret.swift` file. 
 These environment variables must be defined and available when you build your app in Xcode. Below you'll find a couple of examples of the correct build pipeline.
