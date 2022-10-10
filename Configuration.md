@@ -28,14 +28,14 @@ static let qaIgnoreRosettaInstallation: Bool = false
 static let prodIgnoreRosettaInstallation: Bool = false
 ```
 
-**Artifactory configuration for app version check** (learn more [here](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Version-check-configuration))
+**Artifactory and Device Management configuration for app startup checks** (learn more [here](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Startup-checks-configuration))
 
-Boolean value that defines whether to run the app version check on the welcome page or not. 
+Boolean value that defines whether to run the app startup checks on the welcome page or not.
 If false you can ignore the other 'Artifcatory configuration' parameters.
 ```
-static let testIsAppVersionCheckEnabled: Bool = false
-static let qaIsAppVersionCheckEnabled: Bool = false
-static let prodIsAppVersionCheckEnabled: Bool = false
+static let testAreStartupChecksEnabled: Bool = false
+static let qaAreStartupChecksEnabled: Bool = false
+static let prodAreStartupChecksEnabled: Bool = false
 ```
 The remote installer file name for version checking (ex. Enrollment Helper.dmg)
 ```
@@ -54,6 +54,12 @@ Where to redirect the user if the app version check fails.
 static let testVersionCheckFailedRedirectURLString: String = "https://url.where.to.redirect.user"
 static let qaVersionCheckFailedRedirectURLString: String = "https://url.where.to.redirect.user"
 static let prodVersionCheckFailedRedirectURLString: String = "https://url.where.to.redirect.user"
+```
+The default name of the Management Profile for your company
+```
+static let testDefaultManagementProfileName: String = "Company Management Profile"
+static let qaDefaultManagementProfileName: String = "Company Management Profile"
+static let prodDefaultManagementProfileName: String = "Company Management Profile"
 ```
 
 **Jamf configuration for profile download and installation check**

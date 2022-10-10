@@ -3,4 +3,4 @@
   * [Rebranding the application](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Rebranding-the-application)
   * [Archive, sign and notarize the App](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Archive,-sign-and-notarize-the-app)
   * [Handle secrets](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Handle-secrets)
-  * [Version check configuration](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Version-check-configuration)
+  * [Version check configuration](https://github.com/IBM/mac-ibm-enrollment-helper/wiki/Startup-checks-configuration)
